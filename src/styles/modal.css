@@ -1,0 +1,19 @@
+body:has(.dlg[open]){overflow:hidden}
+.dlg{width:min(660px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;border-radius:32px;background:var(--wc);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 50px 120px -30px rgba(2,12,36,.75),0 0 0 1px rgba(255,255,255,.12);animation:dlg-in .5s cubic-bezier(.2,.9,.2,1)}
+.dlg::backdrop{background:rgba(4,17,43,.62);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);animation:dlg-bd .3s}
+@keyframes dlg-in{from{opacity:0;transform:translateY(24px) scale(.97)}}@keyframes dlg-bd{from{opacity:0}}
+.dlg-p{position:relative;padding:40px;background:radial-gradient(420px 260px at 100% 0,rgba(61,180,242,.2),transparent 70%),radial-gradient(360px 240px at 0 100%,rgba(26,143,224,.09),transparent 70%)}
+.dlg-s{animation:dlg-st .45s cubic-bezier(.2,.9,.2,1)}@keyframes dlg-st{from{opacity:0;transform:translateX(18px)}}
+.dlg h2{margin:20px 0 8px;padding-right:8px;font-size:clamp(30px,5vw,42px);overflow-wrap:anywhere}.dlg h2:focus{outline:0}
+.dlg-x{position:absolute;z-index:2;top:22px;right:22px;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surf);color:var(--hx);cursor:pointer;transition:transform .4s cubic-bezier(.2,.9,.2,1),border-color .25s}
+.dlg-x:hover{transform:rotate(90deg);border-color:var(--bl)}.dlg-x:focus-visible{border-radius:50%}
+.dlg .ff{margin-top:28px}
+.dlg-a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:26px}
+.dlg .btn.p:hover .lucide-arrow-right{transform:translateX(4px)}
+.ok{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff;background:linear-gradient(140deg,#0a2f75,var(--bl));box-shadow:0 0 0 7px rgba(26,143,224,.13)}
+.dlg-n{display:block;margin-top:12px;font-size:13.5px;color:var(--mute)}
+.dlg .btn:disabled{opacity:.75;cursor:progress;transform:none}.dlg .spin{animation:spin .9s linear infinite}
+.dlg-e{margin:18px 0 0;padding:12px 16px;border:1px solid rgba(214,64,47,.35);border-radius:14px;background:rgba(214,64,47,.08);font-size:14.5px;color:var(--ink)}.dlg-e a{font-weight:600;color:var(--bl);white-space:nowrap}
+.dlg-d{padding:14px 0 6px;text-align:center}.dlg-d .ok{width:72px;height:72px;margin:10px auto 0}.dlg-d .sub{margin:0 auto}.dlg-d .btn{margin-top:26px}
+
+@media(max-width:560px){.dlg{border-radius:26px}.dlg-p{padding:26px 20px 24px}.dlg-x{top:18px;right:18px}.dlg-a{flex-direction:column;align-items:stretch}}
